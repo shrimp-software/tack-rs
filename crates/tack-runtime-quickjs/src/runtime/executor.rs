@@ -154,5 +154,6 @@ async fn evaluate_user_code(
 
 async fn cleanup_runtime(runtime: &AsyncRuntime) {
     runtime.set_interrupt_handler(None).await;
-    runtime.idle().await;
+    // `idle` returns at each failed job; the ones queued after it still have to run.
+    while runtime.idle().await.is_err() {}
 }
