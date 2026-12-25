@@ -8,7 +8,7 @@ tools exposed from Rust.
 ```toml
 [dependencies]
 tack-core = "0.0.2"
-tack-runtime-quickjs = "0.0.2"
+tack-runtime-quickjs = "0.0.3"
 serde_json = "1"
 tokio = { version = "1", features = ["macros", "rt"] }
 ```

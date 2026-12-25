@@ -76,7 +76,7 @@ impl CapturedOutput {
 
     pub(crate) fn caught_failure(
         &self,
-        error: rquickjs::CaughtError<'_>,
+        error: impl std::fmt::Display,
         timed_out: &AtomicBool,
     ) -> RuntimeFailure {
         if timed_out.load(Ordering::Relaxed) {

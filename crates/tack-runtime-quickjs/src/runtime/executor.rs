@@ -109,7 +109,7 @@ async fn run_with_timeout(
 
     tokio::pin!(run);
     tokio::select! {
-        output = &mut run => output,
+        output = &mut run => output.unwrap_or_else(|error| Err(captured.caught_failure(error, &timed_out))),
         _ = time::sleep(timeout) => {
             timed_out.store(true, Ordering::Relaxed);
             Err(captured.failure(FailurePhase::Timeout, "execution timed out"))

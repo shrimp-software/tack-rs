@@ -22,7 +22,7 @@ embedding a full scripting environment with broad ambient access is too much.
 ```toml
 [dependencies]
 tack-core = "0.0.2"
-tack-runtime-quickjs = "0.0.2"
+tack-runtime-quickjs = "0.0.3"
 
 # Optional typed-tool macros:
 tack-macros = "0.0.2"
