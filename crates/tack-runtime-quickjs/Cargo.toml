@@ -1,6 +1,6 @@
 [package]
 name = "tack-runtime-quickjs"
-version.workspace = true
+version = "0.0.3"
 description = "QuickJS and Oxc runtime for executing tool-backed TypeScript snippets."
 edition.workspace = true
 rust-version.workspace = true
@@ -21,7 +21,7 @@ oxc_parser = "=0.120.0"
 oxc_semantic = "=0.120.0"
 oxc_span = "=0.120.0"
 oxc_transformer = "=0.120.0"
-rquickjs = { version = "=0.12.2", features = ["futures"] }
+rquickjs = { version = "=0.15.0", features = ["futures"] }
 serde.workspace = true
 serde_json.workspace = true
 tack-core.workspace = true

@@ -109,7 +109,7 @@ async fn run_with_timeout(
 
     tokio::pin!(run);
     tokio::select! {
-        output = &mut run => output,
+        output = &mut run => output.unwrap_or_else(|error| Err(captured.caught_failure(error, &timed_out))),
         _ = time::sleep(timeout) => {
             timed_out.store(true, Ordering::Relaxed);
             Err(captured.failure(FailurePhase::Timeout, "execution timed out"))
@@ -154,5 +154,6 @@ async fn evaluate_user_code(
 
 async fn cleanup_runtime(runtime: &AsyncRuntime) {
     runtime.set_interrupt_handler(None).await;
-    runtime.idle().await;
+    // `idle` returns at each failed job; the ones queued after it still have to run.
+    while runtime.idle().await.is_err() {}
 }

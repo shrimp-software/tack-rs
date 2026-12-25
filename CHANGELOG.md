@@ -1,5 +1,9 @@
 # Changelog
 
+## tack-runtime-quickjs 0.0.3
+
+- Updated rquickjs to 0.15.0, whose bundled QuickJS fixes the memory-safety bugs in RUSTSEC-2026-0709.
+
 ## 0.0.1
 
 - Split large implementation modules into focused runtime, tool, schema, policy, and test modules.

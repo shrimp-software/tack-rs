@@ -170,3 +170,20 @@ async fn interrupts_cpu_bound_code_at_timeout() {
     assert!(!result.ok);
     assert_eq!(result.error.unwrap().phase, FailurePhase::Timeout);
 }
+
+#[tokio::test(flavor = "multi_thread")]
+async fn interrupts_cpu_bound_code_after_an_await_at_timeout() {
+    let limits = RuntimeLimits {
+        timeout_ms: 25,
+        ..RuntimeLimits::default()
+    };
+    let engine = ExecutionEngine::new(
+        ToolRegistry::default(),
+        QuickJsRuntime,
+        Arc::new(MemoryInvoker::default()),
+    )
+    .with_limits(limits);
+    let result = engine.execute("await null; while (true) {}").await;
+    assert!(!result.ok);
+    assert_eq!(result.error.unwrap().phase, FailurePhase::Timeout);
+}
